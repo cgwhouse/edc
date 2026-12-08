@@ -449,7 +449,7 @@ WorkingDirectory=%T
 
 ExecStartPre=/usr/bin/bash -c 'curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash -s -- --silent'
 ExecStart=%h/.local/bin/getnf -U
-ExecStartPost=/usr/bin/fc-cache -f
+ExecStartPost=/usr/bin/fc-cache -f %h/.local/share/fonts
 ```
 
 ```ini
