@@ -439,7 +439,6 @@ ZSH="$HOME/.oh-my-zsh" <usual oh-my-zsh install command goes here>"
 # ~/.config/systemd/user/nerd-fonts-update.service
 [Unit]
 Description=Update Nerd Fonts
-After=network-online.target
 
 [Service]
 Type=oneshot
@@ -449,7 +448,6 @@ WorkingDirectory=%T
 
 ExecStartPre=/usr/bin/bash -c 'curl -fsSL https://raw.githubusercontent.com/getnf/getnf/main/install.sh | bash -s -- --silent'
 ExecStart=%h/.local/bin/getnf -U
-ExecStartPost=/usr/bin/fc-cache -f %h/.local/share/fonts
 ```
 
 ```ini
